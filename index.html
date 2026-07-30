@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Plate &amp; Ledger — Nutrition Recommendation System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="grain"></div>
+
+  <header class="masthead">
+    <div class="masthead__mark">P&amp;L</div>
+    <div class="masthead__title">
+      <span class="eyebrow">Personalized nutrition, plainly stated</span>
+      <h1>Plate &amp; Ledger</h1>
+    </div>
+  </header>
+
+  <main class="layout">
+
+    <!-- FORM -->
+    <section class="intake" id="intake">
+      <h2>Your intake form</h2>
+      <p class="intake__lede">Fill this in once. Your plan is calculated fresh from your numbers — nothing generic.</p>
+
+      <form id="profileForm" novalidate>
+
+        <div class="field">
+          <label for="fullName">Full name</label>
+          <input type="text" id="fullName" name="fullName" placeholder="e.g. Ananya Roy" required />
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="gender">Gender</label>
+            <select id="gender" name="gender" required>
+              <option value="" disabled selected>Select</option>
+              <option>Female</option>
+              <option>Male</option>
+              <option>Non-binary</option>
+              <option>Prefer not to say</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="age">Age (years)</label>
+            <input type="number" id="age" name="age" min="10" max="100" placeholder="28" required />
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="height">Height (cm)</label>
+            <input type="number" id="height" name="height" min="100" max="250" placeholder="165" required />
+          </div>
+          <div class="field">
+            <label for="weight">Weight (kg)</label>
+            <input type="number" id="weight" name="weight" min="30" max="250" placeholder="60" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="lifestyle">Lifestyle / activity level</label>
+          <select id="lifestyle" name="lifestyle" required>
+            <option value="" disabled selected>Select</option>
+            <option value="Sedentary (desk job, little movement)">Sedentary — desk job, little movement</option>
+            <option value="Lightly active (light exercise 1-3 days/week)">Lightly active — light exercise 1–3 days/week</option>
+            <option value="Moderately active (moderate exercise 3-5 days/week)">Moderately active — exercise 3–5 days/week</option>
+            <option value="Very active (hard exercise 6-7 days/week)">Very active — hard exercise 6–7 days/week</option>
+            <option value="Extremely active (physical job or athlete)">Extremely active — physical job or athlete</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="healthGoal">Health goal</label>
+          <select id="healthGoal" name="healthGoal" required>
+            <option value="" disabled selected>Select</option>
+            <option>Lose weight</option>
+            <option>Gain weight / muscle</option>
+            <option>Maintain current weight</option>
+            <option>Improve energy &amp; general health</option>
+            <option>Manage blood sugar</option>
+            <option>Improve heart health</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="foodPreference">Food preference</label>
+          <select id="foodPreference" name="foodPreference" required>
+            <option value="" disabled selected>Select</option>
+            <option>Vegetarian</option>
+            <option>Vegan</option>
+            <option>Non-vegetarian</option>
+            <option>Eggetarian</option>
+            <option>Pescatarian</option>
+            <option>No restrictions</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="exercise">Exercise routine</label>
+          <input type="text" id="exercise" name="exercise" placeholder="e.g. Gym 4x/week, strength + cardio" required />
+        </div>
+
+        <button type="submit" id="submitBtn" class="submit-btn">
+          <span class="submit-btn__text">Generate my plan</span>
+        </button>
+
+        <p class="form-error" id="formError" role="alert"></p>
+      </form>
+    </section>
+
+    <!-- RESULTS -->
+    <section class="results" id="results" aria-live="polite">
+
+      <div class="results__empty" id="resultsEmpty">
+        <div class="empty-mark">＋</div>
+        <p>Your personalized diet plan, daily nutrition summary, health benefits, and foods to avoid will appear here — styled like a nutrition label, built entirely around your numbers.</p>
+      </div>
+
+      <div class="results__loading" id="resultsLoading" hidden>
+        <div class="spinner"></div>
+        <p>Calculating your plan…</p>
+      </div>
+
+      <div class="label-card" id="labelCard" hidden>
+
+        <div class="label-card__head">
+          <span class="label-card__kicker">Nutrition Recommendation for</span>
+          <h2 id="outGreeting">—</h2>
+        </div>
+
+        <div class="rule rule--thick"></div>
+
+        <div class="label-row label-row--big">
+          <span>Estimated daily calories</span>
+          <strong id="outCalories">—</strong>
+        </div>
+
+        <div class="rule rule--mid"></div>
+
+        <h3 class="label-section-title">Macronutrients</h3>
+        <div class="macro-grid">
+          <div class="macro"><span class="macro__label">Protein</span><span class="macro__value" id="outProtein">—</span></div>
+          <div class="macro"><span class="macro__label">Carbohydrates</span><span class="macro__value" id="outCarbs">—</span></div>
+          <div class="macro"><span class="macro__label">Fats</span><span class="macro__value" id="outFats">—</span></div>
+          <div class="macro"><span class="macro__label">Fiber</span><span class="macro__value" id="outFiber">—</span></div>
+          <div class="macro"><span class="macro__label">Water</span><span class="macro__value" id="outWater">—</span></div>
+          <div class="macro"><span class="macro__label">BMI</span><span class="macro__value" id="outBmi">—</span></div>
+        </div>
+
+        <div class="rule rule--mid"></div>
+
+        <h3 class="label-section-title">Today's summary</h3>
+        <p id="outSummary" class="body-text">—</p>
+
+        <div class="rule rule--thin"></div>
+
+        <h3 class="label-section-title">Diet plan</h3>
+        <dl class="diet-plan">
+          <div><dt>Breakfast</dt><dd id="outBreakfast">—</dd></div>
+          <div><dt>Lunch</dt><dd id="outLunch">—</dd></div>
+          <div><dt>Dinner</dt><dd id="outDinner">—</dd></div>
+          <div><dt>Snacks</dt><dd id="outSnacks">—</dd></div>
+        </dl>
+
+        <div class="rule rule--thin"></div>
+
+        <div class="two-col">
+          <div class="two-col__block two-col__block--good">
+            <h3 class="label-section-title">Health benefits</h3>
+            <ul id="outBenefits" class="tick-list"></ul>
+          </div>
+          <div class="two-col__block two-col__block--avoid">
+            <h3 class="label-section-title">Foods to avoid</h3>
+            <ul id="outAvoid" class="cross-list"></ul>
+          </div>
+        </div>
+
+        <div class="rule rule--thin"></div>
+
+        <p class="exercise-note"><strong>Around your workouts —</strong> <span id="outExercise">—</span></p>
+
+        <p class="disclaimer" id="outDisclaimer">—</p>
+
+        <button class="reset-btn" id="resetBtn">Start a new plan</button>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Plate &amp; Ledger gives general nutrition guidance and is not a substitute for advice from a doctor or registered dietitian.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
