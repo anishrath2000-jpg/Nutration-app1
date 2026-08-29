@@ -28,8 +28,15 @@ app.use(cors());
 app.use(express.json());
 
 // Serve the frontend as static files, so the whole app runs from one server.
-app.use(express.static(path.join(__dirname, '..', 'frontend')));
+app.use(cors());
+app.use(express.json());
 
+// Serve the frontend from the root folder
+app.use(express.static(__dirname));
+
+app.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, "index.html"));
+});
 // ---- Helpers ---------------------------------------------------------
 
 function bmi(weightKg, heightCm) {
